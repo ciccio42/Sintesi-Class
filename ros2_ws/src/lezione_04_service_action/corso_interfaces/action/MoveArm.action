@@ -1,0 +1,11 @@
+# Obiettivo: angoli da raggiungere, in radianti
+float64 spalla
+float64 gomito
+---
+# Risultato: angoli raggiunti alla fine
+bool successo
+float64 spalla
+float64 gomito
+---
+# Feedback: distanza dall'obiettivo del giunto piu' lontano, in radianti
+float64 errore

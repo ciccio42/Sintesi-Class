@@ -1,0 +1,18 @@
+services:
+  corso:
+    build:
+      context: .
+      args:
+        UID: ${CORSO_UID:-1000}
+        GID: ${CORSO_GID:-1000}
+    image: sintesi-corso:jazzy
+    container_name: sintesi-corso
+    init: true
+    shm_size: 1gb          # memoria condivisa per i messaggi ROS 2
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - ../ros2_ws:/home/studente/ros2_ws    # workspace condiviso con il computer
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    command: sleep infinity

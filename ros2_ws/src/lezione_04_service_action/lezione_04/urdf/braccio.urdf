@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!-- Braccio a due giunti. Gli URDF si studiano nella lezione 5. -->
+<robot name="braccio">
+  <material name="grigio"><color rgba="0.4 0.4 0.4 1"/></material>
+  <material name="arancio"><color rgba="0.9 0.45 0.1 1"/></material>
+  <material name="blu"><color rgba="0.1 0.35 0.8 1"/></material>
+
+  <link name="base">
+    <visual>
+      <origin xyz="0 0 0.1"/>
+      <geometry><cylinder radius="0.12" length="0.2"/></geometry>
+      <material name="grigio"/>
+    </visual>
+  </link>
+  <link name="braccio">
+    <visual>
+      <origin xyz="0 0 0.25"/>
+      <geometry><box size="0.08 0.08 0.5"/></geometry>
+      <material name="arancio"/>
+    </visual>
+  </link>
+  <link name="avambraccio">
+    <visual>
+      <origin xyz="0 0 0.2"/>
+      <geometry><box size="0.06 0.06 0.4"/></geometry>
+      <material name="blu"/>
+    </visual>
+  </link>
+
+  <joint name="spalla" type="revolute">
+    <parent link="base"/>
+    <child link="braccio"/>
+    <origin xyz="0 0 0.2"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="0.5"/>
+  </joint>
+  <joint name="gomito" type="revolute">
+    <parent link="braccio"/>
+    <child link="avambraccio"/>
+    <origin xyz="0 0 0.5"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0" upper="2.0" effort="10" velocity="0.5"/>
+  </joint>
+</robot>
